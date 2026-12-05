@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T00:00:00.000Z",
+  "updatedAt": "2026-12-05T09:38:20.456Z",
   "profile": {
     "name": "Jasraj",
     "fullName": "",
@@ -11,7 +11,13 @@
     "email": "sjrjasraj9470@gmail.com",
     "avatar": "",
     "avatarAlt": "Jasraj profile photo",
-    "heroTools": ["Python", "Pandas", "SQL", "Power BI", "Excel"],
+    "heroTools": [
+      "Python",
+      "Pandas",
+      "SQL",
+      "Power BI",
+      "Excel"
+    ],
     "resumeUrl": "./resume.pdf",
     "resumeFilename": "resume.pdf",
     "showSkillEvidence": true,
@@ -77,53 +83,151 @@
     }
   ],
   "skills": [
-    { "id": "sk-python", "name": "Python", "category": "analytics", "evidence": ["inventory"] },
-    { "id": "sk-pandas", "name": "Pandas", "category": "analytics", "evidence": ["inventory"] },
-    { "id": "sk-numpy", "name": "NumPy", "category": "analytics" },
-    { "id": "sk-matplotlib", "name": "Matplotlib", "category": "analytics" },
-    { "id": "sk-seaborn", "name": "Seaborn", "category": "analytics" },
-    { "id": "sk-mysql", "name": "MySQL", "category": "analytics" },
-    { "id": "sk-excel", "name": "Excel", "category": "analytics" },
-    { "id": "sk-powerbi", "name": "Power BI", "category": "analytics", "evidence": ["ola"], "highlight": true },
-    { "id": "sk-cpp", "name": "C++", "category": "programming", "evidence": ["student-records", "text-analyzer"] },
-    { "id": "sk-dsa", "name": "Data structures and algorithms", "category": "programming" },
-    { "id": "sk-oop", "name": "Object-oriented programming", "category": "programming" },
-    { "id": "sk-file", "name": "File handling", "category": "programming" },
-    { "id": "sk-git", "name": "Git", "category": "tools", "evidence": "all" },
-    { "id": "sk-github", "name": "GitHub", "category": "tools", "evidence": "all" },
-    { "id": "sk-vscode", "name": "VS Code", "category": "tools" }
+    {
+      "id": "sk-python",
+      "name": "Python",
+      "category": "analytics",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "sk-pandas",
+      "name": "Pandas",
+      "category": "analytics",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "sk-numpy",
+      "name": "NumPy",
+      "category": "analytics"
+    },
+    {
+      "id": "sk-matplotlib",
+      "name": "Matplotlib",
+      "category": "analytics"
+    },
+    {
+      "id": "sk-seaborn",
+      "name": "Seaborn",
+      "category": "analytics"
+    },
+    {
+      "id": "sk-mysql",
+      "name": "MySQL",
+      "category": "analytics"
+    },
+    {
+      "id": "sk-excel",
+      "name": "Excel",
+      "category": "analytics"
+    },
+    {
+      "id": "sk-powerbi",
+      "name": "Power BI",
+      "category": "analytics",
+      "evidence": [
+        "ola"
+      ],
+      "highlight": true
+    },
+    {
+      "id": "sk-cpp",
+      "name": "C++",
+      "category": "programming",
+      "evidence": [
+        "student-records",
+        "text-analyzer"
+      ]
+    },
+    {
+      "id": "sk-dsa",
+      "name": "Data structures and algorithms",
+      "category": "programming"
+    },
+    {
+      "id": "sk-oop",
+      "name": "Object-oriented programming",
+      "category": "programming"
+    },
+    {
+      "id": "sk-file",
+      "name": "File handling",
+      "category": "programming"
+    },
+    {
+      "id": "sk-git",
+      "name": "Git",
+      "category": "tools",
+      "evidence": "all"
+    },
+    {
+      "id": "sk-github",
+      "name": "GitHub",
+      "category": "tools",
+      "evidence": "all"
+    },
+    {
+      "id": "sk-vscode",
+      "name": "VS Code",
+      "category": "tools"
+    }
   ],
-  "learningSkills": ["Machine learning", "Competitive programming"],
+  "learningSkills": [
+    "Machine learning",
+    "Competitive programming"
+  ],
   "workflow": [
     {
       "id": "wf-raw",
       "title": "Raw data",
       "text": "Start from the source and check what is actually in it.",
-      "tools": ["CSV", "Excel", "MySQL"]
+      "tools": [
+        "CSV",
+        "Excel",
+        "MySQL"
+      ]
     },
     {
       "id": "wf-clean",
       "title": "Clean",
       "text": "Fix types, handle missing and inconsistent values, reshape the table.",
-      "tools": ["Pandas", "Power BI"]
+      "tools": [
+        "Pandas",
+        "Power BI"
+      ]
     },
     {
       "id": "wf-analyze",
       "title": "Analyze",
       "text": "Group, summarise and compare to answer one specific question.",
-      "tools": ["Pandas", "NumPy", "SQL", "DAX"]
+      "tools": [
+        "Pandas",
+        "NumPy",
+        "SQL",
+        "DAX"
+      ]
     },
     {
       "id": "wf-visualize",
       "title": "Visualize",
       "text": "Pick the chart that answers the question, then assemble the dashboard.",
-      "tools": ["Matplotlib", "Seaborn", "Power BI"]
+      "tools": [
+        "Matplotlib",
+        "Seaborn",
+        "Power BI"
+      ]
     },
     {
       "id": "wf-insights",
       "title": "Insights",
       "text": "Say what the data shows in plain language, including its limits.",
-      "tools": ["KPIs", "Dashboards"]
+      "tools": [
+        "KPIs",
+        "Dashboards"
+      ]
     }
   ],
   "projects": [
@@ -137,14 +241,31 @@
       "featured": true,
       "published": true,
       "summary": "A console-based inventory system built with Python and Pandas. It covers the whole product lifecycle: add stock, look it up, change it, sell it, and produce a bill.",
-      "tech": ["Python", "Pandas"],
+      "tech": [
+        "Python",
+        "Pandas"
+      ],
       "built": [
         "CRUD operations for products (add, view, search, update, delete) through a menu-driven interface.",
         "A sales flow that reduces stock automatically whenever a product is sold.",
         "Bill generation that applies GST and discounts."
       ],
-      "operations": ["Add", "View", "Search", "Update", "Delete", "Sell", "Bill with GST and discount"],
-      "roadmap": ["Store inventory in Excel", "Load inventory automatically", "Sales history", "Low-stock alerts", "Login system"],
+      "operations": [
+        "Add",
+        "View",
+        "Search",
+        "Update",
+        "Delete",
+        "Sell",
+        "Bill with GST and discount"
+      ],
+      "roadmap": [
+        "Store inventory in Excel",
+        "Load inventory automatically",
+        "Sales history",
+        "Low-stock alerts",
+        "Login system"
+      ],
       "repoUrl": "https://github.com/jasraj00100/Inventory-Management-System-V-1.0"
     },
     {
@@ -157,7 +278,10 @@
       "featured": true,
       "published": true,
       "summary": "An interactive Power BI dashboard on OLA ride-booking data: bookings, revenue, cancellations, vehicle performance, payment methods and ratings.",
-      "tech": ["Power BI", "DAX"],
+      "tech": [
+        "Power BI",
+        "DAX"
+      ],
       "built": [
         "A five-page report linked by a navigation panel, with a date slicer.",
         "KPI cards and charts for bookings, cancellations and ratings.",
@@ -208,7 +332,9 @@
       "featured": false,
       "published": true,
       "summary": "A console-based student record system written in C++.",
-      "tech": ["C++"],
+      "tech": [
+        "C++"
+      ],
       "built": [
         "Add, search and update student records.",
         "Ranking and pass/fail analysis.",
@@ -226,31 +352,15 @@
       "featured": false,
       "published": true,
       "summary": "A C++ program that analyses the text you give it.",
-      "tech": ["C++"],
+      "tech": [
+        "C++"
+      ],
       "built": [
         "Letter frequency and digit counts.",
         "Word and space counts.",
         "Special character detection on multi-line input."
       ],
       "repoUrl": "https://github.com/jasraj00100/Text-Analyzer-V2"
-    },
-    {
-      "id": "game-suite",
-      "name": "3-in-1 Game Suite",
-      "shortName": "Game suite",
-      "subtitle": "Terminal Game Hub",
-      "kind": "software",
-      "category": "C++ & Software",
-      "featured": false,
-      "published": true,
-      "summary": "A terminal-based game hub written in C++: Brain Ops, Rock Paper Scissors and Toss.",
-      "tech": ["C++", "STL"],
-      "built": [
-        "Menu-driven selection between three games.",
-        "Randomised gameplay with score tracking.",
-        "Game logic, scoring and navigation kept in separate parts."
-      ],
-      "repoUrl": "https://github.com/jasraj00100/3in1Game"
     }
   ],
   "powerbiShowcase": {
@@ -283,7 +393,7 @@
       "school": "Indian Institute of Information Technology Ranchi (IIIT Ranchi)",
       "degree": "B.Tech in Computer Science and Engineering",
       "years": "2025–2029",
-      "status": "Currently in second year",
+      "status": "Second year",
       "description": "",
       "visible": true
     }
@@ -309,14 +419,44 @@
     }
   ],
   "learning": [
-    { "id": "lrn-dsa", "title": "Data structures and algorithms", "text": "Going deeper than coursework." },
-    { "id": "lrn-cp", "title": "Competitive programming", "text": "Regular contest-style practice." },
-    { "id": "lrn-ml", "title": "Machine learning", "text": "Fundamentals first." },
-    { "id": "lrn-da", "title": "Advanced data analytics", "text": "More SQL, DAX and Pandas." }
+    {
+      "id": "lrn-dsa",
+      "title": "Data structures and algorithms",
+      "text": "Going deeper than coursework."
+    },
+    {
+      "id": "lrn-cp",
+      "title": "Competitive programming",
+      "text": "Regular contest-style practice."
+    },
+    {
+      "id": "lrn-ml",
+      "title": "Machine learning",
+      "text": "Fundamentals first."
+    },
+    {
+      "id": "lrn-da",
+      "title": "Advanced data analytics",
+      "text": "More SQL, DAX and Pandas."
+    }
   ],
   "sections": [
-    { "id": "home", "type": "hero", "navLabel": "Home", "showInNav": true, "title": "Home", "visible": true },
-    { "id": "about", "type": "about", "navLabel": "About", "showInNav": true, "title": "About", "visible": true },
+    {
+      "id": "home",
+      "type": "hero",
+      "navLabel": "Home",
+      "showInNav": true,
+      "title": "Home",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "navLabel": "About",
+      "showInNav": true,
+      "title": "About",
+      "visible": true
+    },
     {
       "id": "skills",
       "type": "skills",
@@ -398,6 +538,60 @@
     }
   ],
   "media": [
+    {
+      "id": "media-1796463500456",
+      "filename": "1796463500445-6_geographic-analysis.png",
+      "path": "./uploads/1796463500445-6_geographic-analysis.png",
+      "mimeType": "image/png",
+      "size": 833384,
+      "alt": "6_Geographic Analysis",
+      "uploadedAt": "2026-12-05T09:38:20.456Z"
+    },
+    {
+      "id": "media-1796463495383",
+      "filename": "1796463495373-5_financial-performance.png",
+      "path": "./uploads/1796463495373-5_financial-performance.png",
+      "mimeType": "image/png",
+      "size": 1050496,
+      "alt": "5_Financial performance",
+      "uploadedAt": "2026-12-05T09:38:15.383Z"
+    },
+    {
+      "id": "media-1796463489967",
+      "filename": "1796463489959-4_loan-characteristics.png",
+      "path": "./uploads/1796463489959-4_loan-characteristics.png",
+      "mimeType": "image/png",
+      "size": 740260,
+      "alt": "4_Loan characteristics ",
+      "uploadedAt": "2026-12-05T09:38:09.967Z"
+    },
+    {
+      "id": "media-1796463484603",
+      "filename": "1796463484598-3_borrowers.png",
+      "path": "./uploads/1796463484598-3_borrowers.png",
+      "mimeType": "image/png",
+      "size": 422519,
+      "alt": "3_Borrowers",
+      "uploadedAt": "2026-12-05T09:38:04.603Z"
+    },
+    {
+      "id": "media-1796463472507",
+      "filename": "1796463472502-2_risk-analysis.png",
+      "path": "./uploads/1796463472502-2_risk-analysis.png",
+      "mimeType": "image/png",
+      "size": 525441,
+      "alt": "2_Risk Analysis",
+      "uploadedAt": "2026-12-05T09:37:52.507Z"
+    },
+    {
+      "id": "media-1796463457528",
+      "filename": "1796463457521-1_overview.png",
+      "path": "./uploads/1796463457521-1_overview.png",
+      "mimeType": "image/png",
+      "size": 477447,
+      "alt": "1_Overview",
+      "uploadedAt": "2026-12-05T09:37:37.529Z"
+    },
     {
       "id": "media-ola-overview",
       "filename": "overview.webp",
