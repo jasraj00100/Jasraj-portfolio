@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T09:39:42.565Z",
+  "updatedAt": "2026-12-05T09:43:22.077Z",
   "profile": {
     "name": "Jasraj",
     "fullName": "",
@@ -231,6 +231,67 @@
     }
   ],
   "projects": [
+    {
+      "id": "proj-1796463693261",
+      "name": "Lending-Club-Analysis Dashboard",
+      "shortName": "Lending-Club-Analysis Dashboard",
+      "subtitle": "",
+      "kind": "data",
+      "category": "Data & Analytics",
+      "featured": true,
+      "published": true,
+      "summary": "",
+      "tech": [],
+      "built": [],
+      "findings": [],
+      "repoUrl": "https://github.com/jasraj00100/Lending-Club-Analysis",
+      "demoUrl": "",
+      "thumbnail": "",
+      "screenshots": [
+        {
+          "id": "shot-1796463772189",
+          "label": "1796463457521-1_overview",
+          "image": "./uploads/1796463457521-1_overview.png",
+          "alt": "1_Overview",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796463774789",
+          "label": "1796463472502-2_risk-analysis",
+          "image": "./uploads/1796463472502-2_risk-analysis.png",
+          "alt": "2_Risk Analysis",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796463776534",
+          "label": "1796463484598-3_borrowers",
+          "image": "./uploads/1796463484598-3_borrowers.png",
+          "alt": "3_Borrowers",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796463780717",
+          "label": "1796463489959-4_loan-characteristics",
+          "image": "./uploads/1796463489959-4_loan-characteristics.png",
+          "alt": "4_Loan characteristics ",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796463782198",
+          "label": "1796463495373-5_financial-performance",
+          "image": "./uploads/1796463495373-5_financial-performance.png",
+          "alt": "5_Financial performance",
+          "caption": ""
+        },
+        {
+          "id": "shot-1796463783684",
+          "label": "1796463500445-6_geographic-analysis",
+          "image": "./uploads/1796463500445-6_geographic-analysis.png",
+          "alt": "6_Geographic Analysis",
+          "caption": ""
+        }
+      ]
+    },
     {
       "id": "ola",
       "name": "OLA Ride Analytics Dashboard",
