@@ -1,19 +1,25 @@
-import { workflow } from '../data/record';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Section } from './Section';
 import { Reveal } from './Reveal';
 
-export function Workflow() {
+export function Workflow({
+  title = 'How I work with data',
+  lede = 'Most of my projects follow the same path, from a raw source to something a person can read and act on.',
+  tone = 'deep',
+}: {
+  title?: string;
+  lede?: string;
+  tone?: 'base' | 'deep' | 'paper';
+}) {
+  const { data } = usePortfolio();
+  const { workflow } = data;
+
   return (
-    <Section
-      id="workflow"
-      title="How I work with data"
-      tone="deep"
-      lede="Most of my projects follow the same path, from a raw source to something a person can read and act on."
-    >
+    <Section id="workflow" title={title} tone={tone} lede={lede}>
       <Reveal>
         <ol className="relative grid gap-8 lg:grid-cols-5 lg:gap-6">
           {workflow.map((step, i) => (
-            <li key={step.title} className="relative flex gap-5 lg:block">
+            <li key={step.id || step.title} className="relative flex gap-5 lg:block">
               {i < workflow.length - 1 && (
                 <>
                   <span aria-hidden className="absolute left-[19px] top-12 h-[calc(100%-1.5rem)] w-px bg-line lg:hidden">

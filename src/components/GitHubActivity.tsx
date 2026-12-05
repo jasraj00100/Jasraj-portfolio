@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { profile } from '../data/profile';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Section } from './Section';
 import { Reveal } from './Reveal';
 import { ArrowUpRight, GitHubIcon } from './icons';
@@ -26,7 +26,7 @@ const fmt = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
 async function loadRepos(user: string, signal: AbortSignal): Promise<Repo[]> {
   try {
     const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null');
-    if (cached && Date.now() - cached.t < CACHE_MS) return cached.data as Repo[];
+    if (cached && cached.user === user && Date.now() - cached.t < CACHE_MS) return cached.data as Repo[];
   } catch { /* storage unavailable: just fetch */ }
 
   const res = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`, {
@@ -35,14 +35,23 @@ async function loadRepos(user: string, signal: AbortSignal): Promise<Repo[]> {
   });
   if (!res.ok) throw new Error(`GitHub responded ${res.status}`);
   const data = (await res.json()) as Repo[];
-  try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data })); } catch { /* ignore */ }
+  try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), user, data })); } catch { /* ignore */ }
   return data;
 }
 
-export function GitHubActivity() {
+export function GitHubActivity({
+  title = 'Code on GitHub',
+  lede = 'Everything on this page is public. The list below loads live from my GitHub account, most recently updated first.',
+  tone = 'deep',
+}: {
+  title?: string;
+  lede?: string;
+  tone?: 'base' | 'deep' | 'paper';
+}) {
+  const { data } = usePortfolio();
   const [state, setState] = useState<State>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const { user, url, hide } = profile.github;
+  const { githubUser: user, githubUrl: url, githubHide: hide } = data.profile;
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -60,12 +69,7 @@ export function GitHubActivity() {
   }, [user, hide, attempt]);
 
   return (
-    <Section
-      id="github"
-      title="Code on GitHub"
-      tone="deep"
-      lede="Everything on this page is public. The list below loads live from my GitHub account, most recently updated first."
-    >
+    <Section id="github" title={title} tone={tone} lede={lede}>
       <Reveal>
         <div aria-live="polite">
           {state.status === 'loading' && (

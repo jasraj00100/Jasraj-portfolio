@@ -1,60 +1,85 @@
-import { profile } from '../data/profile';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Section } from './Section';
 import { Reveal } from './Reveal';
-import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from './icons';
+import { ArrowUpRight, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from './icons';
 
 const btn = 'inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-medium transition-colors';
 
-export function Contact() {
-  const { email, github, location, resumeUrl } = profile;
+function PlatformIcon({ platform }: { platform: string }) {
+  if (platform === 'email') return <MailIcon width={15} height={15} />;
+  if (platform === 'github') return <GitHubIcon width={15} height={15} />;
+  if (platform === 'linkedin') return <LinkedInIcon width={15} height={15} />;
+  return <ArrowUpRight width={15} height={15} />;
+}
+
+export function Contact({
+  title = 'Contact',
+  lede,
+  tone = 'base',
+}: {
+  title?: string;
+  lede?: string;
+  tone?: 'base' | 'deep' | 'paper';
+}) {
+  const { data } = usePortfolio();
+  const { profile, socialLinks, settings } = data;
+  const visibleLinks = socialLinks.filter((s) => s.visible);
+
   return (
     <Section
       id="contact"
-      title="Contact"
-      lede="I am looking for data analyst and data-focused software internships. If you are hiring, or want to talk about one of the projects, get in touch."
+      title={title}
+      lede={lede || settings.contactLede}
+      tone={tone}
     >
       <Reveal>
         <div className="flex flex-wrap gap-3">
-          {email ? (
-            <a href={`mailto:${email}`} className={`${btn} bg-gold text-paper-fg hover:bg-[#ffd92e]`}>
+          {profile.email ? (
+            <a href={`mailto:${profile.email}`} className={`${btn} bg-gold text-paper-fg hover:bg-[#ffd92e]`}>
               <MailIcon /> Email me
             </a>
           ) : (
-            <a href={github.url} target="_blank" rel="noreferrer" className={`${btn} bg-gold text-paper-fg hover:bg-[#ffd92e]`}>
+            <a href={profile.githubUrl} target="_blank" rel="noreferrer" className={`${btn} bg-gold text-paper-fg hover:bg-[#ffd92e]`}>
               <GitHubIcon /> Find me on GitHub
             </a>
           )}
-          {email && (
-            <a href={github.url} target="_blank" rel="noreferrer" className={`${btn} border border-line bg-panel/60 hover:border-sky/60`}>
+          {profile.email && profile.githubUrl && (
+            <a href={profile.githubUrl} target="_blank" rel="noreferrer" className={`${btn} border border-line bg-panel/60 hover:border-sky/60`}>
               <GitHubIcon /> GitHub
             </a>
           )}
-          <a href={resumeUrl} className={`${btn} border border-line bg-panel/60 hover:border-sky/60`}>
-            <DownloadIcon /> Resume
-          </a>
+          {profile.resumeUrl && (
+            <a href={profile.resumeUrl} className={`${btn} border border-line bg-panel/60 hover:border-sky/60`}>
+              <DownloadIcon /> Resume
+            </a>
+          )}
         </div>
 
-        <dl className="mt-12 grid max-w-3xl gap-x-10 border-t border-line sm:grid-cols-3">
-          {email && (
-            <div className="border-b border-line py-4 sm:border-b-0">
-              <dt className="flex items-center gap-2 text-sm text-muted"><MailIcon width={15} height={15} /> Email</dt>
-              <dd className="mt-1 break-all"><a className="underline decoration-line underline-offset-4 hover:decoration-gold" href={`mailto:${email}`}>{email}</a></dd>
+        <dl className="mt-12 grid max-w-4xl gap-x-10 border-t border-line sm:grid-cols-3 lg:grid-cols-4">
+          {visibleLinks.map((link) => (
+            <div key={link.id} className="border-b border-line py-4 sm:border-b-0">
+              <dt className="flex items-center gap-2 text-sm text-muted">
+                <PlatformIcon platform={link.platform} /> {link.label}
+              </dt>
+              <dd className="mt-1 break-all">
+                <a
+                  className="underline decoration-line underline-offset-4 hover:decoration-gold"
+                  href={link.url}
+                  target={link.platform === 'email' ? undefined : '_blank'}
+                  rel={link.platform === 'email' ? undefined : 'noopener noreferrer'}
+                >
+                  {link.displayText || link.url}
+                </a>
+              </dd>
+            </div>
+          ))}
+
+          {profile.location && (
+            <div className="py-4">
+              <dt className="flex items-center gap-2 text-sm text-muted"><PinIcon width={15} height={15} /> Location</dt>
+              <dd className="mt-1">{profile.location}</dd>
             </div>
           )}
-          <div className="border-b border-line py-4 sm:border-b-0">
-            <dt className="flex items-center gap-2 text-sm text-muted"><GitHubIcon width={15} height={15} /> GitHub</dt>
-            <dd className="mt-1"><a className="underline decoration-line underline-offset-4 hover:decoration-gold" href={github.url} target="_blank" rel="noreferrer">github.com/{github.user}</a></dd>
-          </div>
-
-          <div className="border-b border-line py-4 sm:border-b-0">
-            <dt className="flex items-center gap-2 text-sm text-muted"><LinkedInIcon width={15} height={15} /> LinkedIn</dt>
-            <dd className="mt-1"><a className="underline decoration-line underline-offset-4 hover:decoration-gold" href={profile.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/jasraj-6b284627b</a></dd>
-          </div>
-
-          <div className="py-4">
-            <dt className="flex items-center gap-2 text-sm text-muted"><PinIcon width={15} height={15} /> Location</dt>
-            <dd className="mt-1">{location}</dd>
-          </div>
         </dl>
       </Reveal>
     </Section>

@@ -1,104 +1,63 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { usePortfolio } from '../context/PortfolioContext';
 import { useActiveSection } from '../hooks/useActiveSection';
-import { CloseIcon, MenuIcon } from './icons';
-import { profile } from '../data/profile';
-
-export const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'powerbi', label: 'Power BI' },
-  { id: 'achievements', label: 'Achievements' },
-  { id: 'contact', label: 'Contact' },
-] as const;
-
-// Sections without their own nav item highlight the nav item they belong under.
-const parentOf: Record<string, string> = { workflow: 'skills', github: 'projects', learning: 'achievements' };
-const watchedIds = [...navLinks.map((l) => l.id), ...Object.keys(parentOf)];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const { data } = usePortfolio();
   const [open, setOpen] = useState(false);
-  const current = useActiveSection(watchedIds);
-  const active = parentOf[current] ?? current;
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
-  const solid = scrolled || open;
+  const navItems = data.sections.filter((s) => s.visible && s.showInNav);
+  const active = useActiveSection(navItems.map((s) => s.id));
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        solid ? 'border-line/70 bg-bg/85 backdrop-blur-md' : 'border-transparent'
-      }`}
-    >
-      <a
-        href="#main"
-        className="absolute left-4 top-2 -translate-y-20 rounded bg-gold px-3 py-2 text-sm font-medium text-paper-fg focus:translate-y-0"
-      >
-        Skip to content
-      </a>
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-bg/85 backdrop-blur-md">
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#home" className="font-display text-lg font-semibold tracking-tight">
-          {profile.name}
+        <a href="#home" className="font-display text-lg font-bold tracking-tight text-fg">
+          {data.profile.name}
         </a>
-
-        <ul className="hidden items-center gap-1 md:flex">
-          {navLinks.map((l) => (
-            <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                aria-current={active === l.id ? 'true' : undefined}
-                className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                  active === l.id ? 'text-fg' : 'text-muted hover:text-fg'
-                }`}
-              >
-                <span className={active === l.id ? 'border-b-2 border-gold pb-1' : 'border-b-2 border-transparent pb-1'}>{l.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
 
         <button
           type="button"
-          className="-mr-2 rounded-md p-2 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-fg md:hidden"
         >
-          {open ? <CloseIcon width={24} height={24} /> : <MenuIcon width={24} height={24} />}
+          <span className="sr-only">Toggle navigation</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            {open ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
         </button>
+
+        <ul className="hidden items-center gap-7 text-sm md:flex">
+          {navItems.map((item) => {
+            const isActive = active === item.id;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={`relative py-1 transition-colors ${isActive ? 'text-fg' : 'text-muted hover:text-fg'}`}
+                >
+                  {item.navLabel || item.title}
+                  {isActive && <span aria-hidden className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-gold" />}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="fade-in border-t border-line/70 px-5 pb-4 pt-2 md:hidden">
-          <ul>
-            {navLinks.map((l) => (
-              <li key={l.id}>
+        <div id="mobile-menu" className="border-t border-line bg-bg-deep px-5 py-4 md:hidden">
+          <ul className="space-y-3">
+            {navItems.map((item) => (
+              <li key={item.id}>
                 <a
-                  href={`#${l.id}`}
+                  href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  aria-current={active === l.id ? 'true' : undefined}
-                  className={`flex items-center justify-between border-b border-line/50 py-3.5 text-base ${
-                    active === l.id ? 'text-fg' : 'text-muted'
-                  }`}
+                  className="block py-1 text-base text-fg/90 hover:text-gold"
                 >
-                  {l.label}
-                  {active === l.id && <span className="h-2 w-2 rounded-full bg-gold" aria-hidden />}
+                  {item.navLabel || item.title}
                 </a>
               </li>
             ))}
