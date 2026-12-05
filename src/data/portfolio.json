@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T09:38:20.456Z",
+  "updatedAt": "2026-12-05T09:39:42.565Z",
   "profile": {
     "name": "Jasraj",
     "fullName": "",
@@ -232,43 +232,6 @@
   ],
   "projects": [
     {
-      "id": "inventory",
-      "name": "Inventory Management System",
-      "shortName": "Inventory system",
-      "subtitle": "Python & Pandas Console Application",
-      "kind": "data",
-      "category": "Data & Python",
-      "featured": true,
-      "published": true,
-      "summary": "A console-based inventory system built with Python and Pandas. It covers the whole product lifecycle: add stock, look it up, change it, sell it, and produce a bill.",
-      "tech": [
-        "Python",
-        "Pandas"
-      ],
-      "built": [
-        "CRUD operations for products (add, view, search, update, delete) through a menu-driven interface.",
-        "A sales flow that reduces stock automatically whenever a product is sold.",
-        "Bill generation that applies GST and discounts."
-      ],
-      "operations": [
-        "Add",
-        "View",
-        "Search",
-        "Update",
-        "Delete",
-        "Sell",
-        "Bill with GST and discount"
-      ],
-      "roadmap": [
-        "Store inventory in Excel",
-        "Load inventory automatically",
-        "Sales history",
-        "Low-stock alerts",
-        "Login system"
-      ],
-      "repoUrl": "https://github.com/jasraj00100/Inventory-Management-System-V-1.0"
-    },
-    {
       "id": "ola",
       "name": "OLA Ride Analytics Dashboard",
       "shortName": "OLA dashboard",
@@ -321,6 +284,43 @@
           "caption": "Driver and customer ratings compared across vehicle types."
         }
       ]
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory Management System",
+      "shortName": "Inventory system",
+      "subtitle": "Python & Pandas Console Application",
+      "kind": "data",
+      "category": "Data & Python",
+      "featured": false,
+      "published": true,
+      "summary": "A console-based inventory system built with Python and Pandas. It covers the whole product lifecycle: add stock, look it up, change it, sell it, and produce a bill.",
+      "tech": [
+        "Python",
+        "Pandas"
+      ],
+      "built": [
+        "CRUD operations for products (add, view, search, update, delete) through a menu-driven interface.",
+        "A sales flow that reduces stock automatically whenever a product is sold.",
+        "Bill generation that applies GST and discounts."
+      ],
+      "operations": [
+        "Add",
+        "View",
+        "Search",
+        "Update",
+        "Delete",
+        "Sell",
+        "Bill with GST and discount"
+      ],
+      "roadmap": [
+        "Store inventory in Excel",
+        "Load inventory automatically",
+        "Sales history",
+        "Low-stock alerts",
+        "Login system"
+      ],
+      "repoUrl": "https://github.com/jasraj00100/Inventory-Management-System-V-1.0"
     },
     {
       "id": "student-records",
